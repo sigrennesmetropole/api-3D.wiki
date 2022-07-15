@@ -109,6 +109,10 @@ Dans le dossier d'installation, lancer la commande suivante:
 
         docker compose --env-file < NomEnvironnement >.env -f deploy-env.yml up -d
 
+Vérifier que le conteneur est démarré avec la commande:
+
+        docker ps
+
 # Ajout/ Suppression de bloc de métadonnées
 
 Le mécanisme d'affichage de bloc se repose sur une variable d'environnement "FILES_IDS" présente dans le fichier "deploy-env.yml". Cette variable contient la liste des ID des métadonnées à aller récupérer séparés par une ",". 
