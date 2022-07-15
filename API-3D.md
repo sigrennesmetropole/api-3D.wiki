@@ -22,7 +22,7 @@ La Solution API3D est découpée en plusieurs modules constituant ainsi une arch
 
 
 Le schéma ci-dessous présente l’architecture de la solution
-
+![](https://github.com/sigrennesmetropole/api-3D/tree/develop/documentation/architecture.png)
   
 La solution repose sur :
 * Une page html statique mettant à disposition des liens Hypertextes vers les fichiers disponibles au téléchargement. Cette page pourra être conçue afin de correspondre à la charte graphique en vigueur chez Rennes Métropole. Elle pourra à l’avenir être modifiée en toute autonomie par Rennes Métropole afin de mettre à dispositions de nouveaux fichiers à télécharger.
