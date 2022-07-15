@@ -22,7 +22,8 @@ La Solution API3D est découpée en plusieurs modules constituant ainsi une arch
 
 
 Le schéma ci-dessous présente l’architecture de la solution
-![](https://github.com/sigrennesmetropole/api-3D/tree/develop/documentation/architecture.png)
+
+[[https://github.com/sigrennesmetropole/api-3D/blob/develop/documentation/architecture.png]]
   
 La solution repose sur :
 * Une page html statique mettant à disposition des liens Hypertextes vers les fichiers disponibles au téléchargement. Cette page pourra être conçue afin de correspondre à la charte graphique en vigueur chez Rennes Métropole. Elle pourra à l’avenir être modifiée en toute autonomie par Rennes Métropole afin de mettre à dispositions de nouveaux fichiers à télécharger.
@@ -30,4 +31,40 @@ La solution repose sur :
   *   Rennes Métropole pour ajouter les commentaires de description des APIs. Ce fichier sera ensuite reversé aux équipes de développement CGI afin d’être intégré à la documentation en ligne.
   *   Partenaires techniques réalisant des développements exploitant l’API 3D. Ce fichier leur permettra de générer simplement un serveur de test pour leurs besoins de développement. Cette solution leur permettra d’anticiper la livraison finale de l’API 3D (Exemple : Jumeau numérique).
 * Un composant Importer/Exporter de 3DcityDB permettant d’extraire des CityJSON ou CityGML de la base de données.
+
+# Description de la solution
+## Composants techniques
+### Serveur d’application Node.JS
+
+Node.js est une plateforme logicielle libre en JavaScript, orientée vers les applications réseau évènementielles hautement concurrentes qui doivent pouvoir monter en charge. De ce fait, Node.js est particulièrement adapté à l’hébergement d’application d’API.
+
+Node.js a également pour but de rendre les applications qu’il héberge modulables et évolutives. En effet, une application doit être capable d'évoluer facilement en fonction de la charge qui lui est imposée (Par exemple, fort nombre de visites), un nouveau besoin ou encore un changement d'emplacement ou de type de base de données. Ce genre d'évènement doit être facilement gérable. C'est pourquoi Node.js utilise une grande variété de bibliothèques que l'on appelle modules qui peuvent être ajouter facilement et qui permettent ainsi de palier facilement à d’éventuels nouveaux besoins.
+
+Parmi les modules natifs de Node.js, on retrouve http qui permet le développement de serveur http, ce qui autorise, lors du déploiement d'applications développés avec Node.js, de ne pas installer et utiliser des serveurs web tels que Nginx ou Apache.
+
+### Langage de développement
+
+Node.Js permet l’exécution de code JavaScript coté serveur. Plusieurs langages de développements dérivés de JavaScript peuvent être utilisés afin de programmer l’application que l’on souhaite développer. L’API 3D sera développée en TypeScript qui est le langage de référence pour le développement d’applications sous Node.JS.
+
+TypeScript est un langage de programmation libre et open source développé par Microsoft qui a pour but d'améliorer et de sécuriser la production de code JavaScript. Il s'agit d'un sur-ensemble syntaxique strict de JavaScript (c'est-à-dire que tout code JavaScript correct peut être utilisé avec TypeScript). Le code TypeScript est « transcompilé » en JavaScript, et peut ainsi être interprété par n'importe quel navigateur web ou moteur JavaScript.
+TypeScript permet un typage statique optionnel des variables et des fonctions, la création de classes et d'interfaces, l'import de modules, tout en conservant l'approche non-contraignante de JavaScript. Il supporte la spécification ECMAScript 6.
+
+### Open API (Swagger)
+
+Swagger est un projet open source lancé par une Startup en 2010. L’objectif est de mettre en place un Framework qui va permettre aux développeurs de documenter et de designer des API, tout en maintenant une synchronisation avec le code.
+
+Parallèlement au développement du Framework, une spécification Swagger a été mise en place pour définir le standard à respecter pour designer et documenter son API. Le projet a attiré l’attention de nombreux développeurs, et est devenu la technologie la plus populaire pour designer et décrire les API RESTful.
+
+En janvier 2016 le projet Swagger Spécification a été renommé OpenAPI Spécification (OAS) et est passé sous la gouvernance de la fondation Linux. L’OPEN API Initiative a été créé par la fondation pour offrir un cadre de travail aux entreprises participantes.
+ 
+La spécification OpenAPI définie un standard, une interface de description de langage de programmation agnostique pour les API REST, qui permet à la fois aux humains et aux machines de découvrir et comprendre les capacités offertes par un service sans avoir besoin d’accéder à son code, consulter une documentation supplémentaire, ou analyser le trafic réseau.
+
+Lorsqu’une API a été correctement définie avec OpenAPI, les développeurs peuvent comprendre et interagir avec le service avec beaucoup moins d’effort d’implémentation.
+
+L’open API initiative met à disposition des équipes de développements 3 outils qui seront exploités dans le cadre de ce projet :
+* OpenAPI Editor : un éditeur WYSIWIG permettant de rédiger au format yaml la définition du contrat d’interface d’une API. Il peut être utilisé en ligne (https://editor.swagger.io/) ou être installé simplement sur un poste de développement ou encore sur un serveur interne à une organisation afin de le mettre à disposition de l’ensemble des collaborateurs.
+* OpenAPI UI : il s’agit d’une librairie pouvant être intégrée à n’importe quel développement Web et qui s’appuie sur le fichier yaml afin de générer dynamiquement la documentation en ligne de l’API. Il génère également des formulaires de saisies pour chacune des API permettant ainsi aux utilisateurs finaux de s’authentifier et d’exploiter l’API en mode « Test » sans avoir besoin de réaliser le moindre développement de leur côté.
+* OpenAPI CodeGen : il s’agit d’un composant exécutables en ligne de commande permettant à partir du contrat d’interface Yaml de générer l’ossature de l’application exposant les APIs Rest. Il garantit ainsi une compatibilité totale entre la documentation en ligne et l’implémentation réelle de l’API. Le code peut ainsi être généré en plus d’une dizaine de langages cibles. En outre, il permet de générer le code « client » nécessaire aux applications qui seraient amenées à consommer l’API exposée.
+
+La norme définie par open API et les outils présentés ci-dessus représentent un accélérateur de développement significatif pour l’API3D et les services amenés à l’utiliser.
 
