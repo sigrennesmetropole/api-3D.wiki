@@ -113,6 +113,12 @@ Vérifier que le conteneur est démarré avec la commande:
 
         docker ps
 
+# Accès à l'application
+
+La page de téléchargement est disponible à l'adresse suivante (en fonction de la configuration du serveur Apache/Nginx): 
+* <URL_SERVEUR>/telechargements
+* <URL_SERVEUR>/api-docs/#/
+
 # Ajout/ Suppression de bloc de métadonnées
 
 Le mécanisme d'affichage de bloc se repose sur une variable d'environnement "FILES_IDS" présente dans le fichier "deploy-env.yml". Cette variable contient la liste des ID des métadonnées à aller récupérer séparés par une ",". 
