@@ -103,7 +103,7 @@ Utilisez le token généré en prérequis dans la commande suivante:
 ## Dépot des fichiers nécéssaires
 
 Créer un dossier spécifique à l'installation du projet et déposer dans ce dossier les fichiers suivants:
-* deploy-env.yml
+* [deploy-env.yml](https://github.com/sigrennesmetropole/api-3D/blob/develop/compose/deploy-env.yml)
 * < NomEnvironnement >.env 
 
 ## Lancement de l'application
