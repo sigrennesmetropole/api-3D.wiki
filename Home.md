@@ -90,6 +90,9 @@ Création d'un fichier de variable d'environnement en se basant sur le [ficher d
 |DB_PASSWORD| Mot de passe de la base de données|
 |DB_PORT| Port d'écoute de la base de données|
 |HTTP_PROXY| URL du proxy si nécessaire|
+|PROXY_HOST| Host du proxy si nécessaire|
+|PROXY_PORT| Port du proxy si nécessaire|
+|BBOX_MAX_SIZE| Taille maximum de requête sur BBOX en km² (défaut 10km²)|
 
 ## Connexion de docker à Github sur la VM
 
