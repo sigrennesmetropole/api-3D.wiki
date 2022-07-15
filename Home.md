@@ -70,9 +70,9 @@ La norme définie par open API et les outils présentés ci-dessus représentent
 
 # Installation
 ## Prérequis
-Installation de docker
-Installation de compose 
-
+* [Installation de docker](https://docs.docker.com/engine/install/)
+* [Installation de compose](https://docs.docker.com/compose/install/) 
+* [Création d'un token GitHub pour pouvoir télécharger le package depuis la VM](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
 ## Configuration
 Création d'un fichier de variable d'environnement en se basant sur le [ficher d'exemple](https://github.com/sigrennesmetropole/api-3D/blob/develop/compose/sample.env).
  
