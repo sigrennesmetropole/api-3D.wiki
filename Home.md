@@ -117,6 +117,8 @@ Vérifier que le conteneur est démarré avec la commande:
 
 La page de téléchargement est disponible à l'adresse suivante (en fonction de la configuration du serveur Apache/Nginx): 
 * <URL_SERVEUR>/telechargements
+
+La page de documentation swagger est disponible à l'adresse suivante (en fonction de la configuration du serveur Apache/Nginx): 
 * <URL_SERVEUR>/api-docs/#/
 
 # Ajout/ Suppression de bloc de métadonnées
