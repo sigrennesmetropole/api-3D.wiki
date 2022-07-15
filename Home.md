@@ -68,3 +68,6 @@ L’open API initiative met à disposition des équipes de développements 3 out
 
 La norme définie par open API et les outils présentés ci-dessus représentent un accélérateur de développement significatif pour l’API3D et les services amenés à l’utiliser.
 
+# Installation
+
+# Ajout/ Suppresion de bloc de métadonnées
