@@ -72,7 +72,7 @@ La norme définie par open API et les outils présentés ci-dessus représentent
 ## Prérequis
 * [Installation de docker](https://docs.docker.com/engine/install/)
 * [Installation de compose](https://docs.docker.com/compose/install/) 
-* [Création d'un token GitHub pour pouvoir télécharger le package depuis la VM](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+* [Création d'un token GitHub pour pouvoir télécharger le package depuis la VM](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) en sélectionnant l'option "read:packages"
 ## Configuration
 Création d'un fichier de variable d'environnement en se basant sur le [ficher d'exemple](https://github.com/sigrennesmetropole/api-3D/blob/develop/compose/sample.env).
  
@@ -90,6 +90,24 @@ Création d'un fichier de variable d'environnement en se basant sur le [ficher d
 |DB_PASSWORD| Mot de passe de la base de données|
 |DB_PORT| Port d'écoute de la base de données|
 |HTTP_PROXY| URL du proxy si nécessaire|
+
+## Connexion de docker à Github sur la VM
+
+Utilisez le token généré en prérequis dans la commande suivante:
+
+        docker login ghcr.io -u <USERNAME_GITHUB> -p <TOKEN_GITHUB>
+
+## Dépot des fichiers nécéssaires
+
+Créer un dossier spécifique à l'installation du projet et déposer dans ce dossier les fichiers suivants:
+* deploy-env.yml
+* < NomEnvironnement >.env 
+
+## Lancement de l'application
+
+Dans le dossier d'installation, lancer la commande suivante:
+
+        docker compose --env-file < NomEnvironnement >.env -f deploy-env.yml up -d
 
 # Ajout/ Suppression de bloc de métadonnées
 
