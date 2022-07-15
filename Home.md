@@ -69,5 +69,44 @@ L’open API initiative met à disposition des équipes de développements 3 out
 La norme définie par open API et les outils présentés ci-dessus représentent un accélérateur de développement significatif pour l’API3D et les services amenés à l’utiliser.
 
 # Installation
+## Prérequis
+Installation de docker
+Installation de compose 
 
-# Ajout/ Suppresion de bloc de métadonnées
+## Configuration
+Création d'un fichier de variable d'environnement en se basant sur le [ficher d'exemple](https://github.com/sigrennesmetropole/api-3D/blob/develop/compose/sample.env).
+ 
+|    Nom de la variable |    Description |
+|---|---|
+|COMPOSE_PROJECT_NAME| Nom technique pour le groupe Docker|
+|environnement| Nom de l'environnement (dev,recette,prod)|
+|version| Version du [package](https://github.com/sigrennesmetropole/api-3D/pkgs/container/api-3d) sur GitHub |
+|port| port d'écoute local du conteneur (utilisé pour Apache/Nginx)|
+|impexp_local_path| Chemin sur la VM de l'installation de l'importer/exporter |
+|download_file_path| Chemin sur la VM de stockage des fichiers disponibles sur la page de téléchargement|
+|DB_USERNAME| Nom de l'utilisateur de la base de données|
+|DB_HOST| Host de la base de données|
+|DB_DATABASE| Nom de la base de données|
+|DB_PASSWORD| Mot de passe de la base de données|
+|DB_PORT| Port d'écoute de la base de données|
+|HTTP_PROXY| URL du proxy si nécessaire|
+
+# Ajout/ Suppression de bloc de métadonnées
+
+Le mécanisme d'affichage de bloc se repose sur une variable d'environnement "FILES_IDS" présente dans le fichier "deploy-env.yml". Cette variable contient la liste des ID des métadonnées à aller récupérer séparés par une ",". 
+Pour ajouter ou supprimer un bloc, il faut modifier cette variable d'environnement. 
+Pour qu'un fichier soit disponible en téléchargement, il faut ajouter le fichier dans le dossier renseigné dans le fichier de variables d'environnement dans la variable "download_file_path" et ajouter une variable d'environnement ayant pour nom l'ID de la métadonnée et pour valeur le nom du fichier avec son extension dans "deploy-env.yml".
+
+exemple:
+
+        3faad540-1cc3-4224-a326-2bf1e8f550bc: 3d_rennesmetropole_terrain_maillage.zip
+
+        72bca5d3-ee31-4a83-8a92-837e8d048cc3: 3d_rennesmetropole_terrain_raster.zip
+
+        0d75bd55-be52-4493-9bd7-f623c49f6531: 3d_rennesmetropole_batis_cityjson.zip
+
+        7f742cc7-97db-4619-bcf2-fc8451c22015: 3d_rennesmetropole_irradiance.zip
+
+        FILES_IDS: 3faad540-1cc3-4224-a326-2bf1e8f550bc,72bca5d3-ee31-4a83-8a92-837e8d048cc3,0d75bd55-be52-4493-9bd7-f623c49f6531,7f742cc7-97db-4619-bcf2-fc8451c22015
+
+Un redémarrage du conteneur est nécessaire pour être pris en compte.
