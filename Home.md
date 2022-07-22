@@ -53,20 +53,15 @@ TypeScript permet un typage statique optionnel des variables et des fonctions, l
 
 ### Open API (Swagger)
 
-Swagger est un projet open source lancé par une Startup en 2010. L’objectif est de mettre en place un Framework qui va permettre aux développeurs de documenter et de designer des API, tout en maintenant une synchronisation avec le code.
-
-Parallèlement au développement du Framework, une spécification Swagger a été mise en place pour définir le standard à respecter pour designer et documenter son API. Le projet a attiré l’attention de nombreux développeurs, et est devenu la technologie la plus populaire pour designer et décrire les API RESTful.
-
-En janvier 2016 le projet Swagger Spécification a été renommé OpenAPI Spécification (OAS) et est passé sous la gouvernance de la fondation Linux. L’OPEN API Initiative a été créé par la fondation pour offrir un cadre de travail aux entreprises participantes.
- 
 La spécification OpenAPI définie un standard, une interface de description de langage de programmation agnostique pour les API REST, qui permet à la fois aux humains et aux machines de découvrir et comprendre les capacités offertes par un service sans avoir besoin d’accéder à son code, consulter une documentation supplémentaire, ou analyser le trafic réseau.
 
 Lorsqu’une API a été correctement définie avec OpenAPI, les développeurs peuvent comprendre et interagir avec le service avec beaucoup moins d’effort d’implémentation.
 
 L’open API initiative met à disposition des équipes de développements 3 outils qui seront exploités dans le cadre de ce projet :
-* OpenAPI Editor : un éditeur WYSIWIG permettant de rédiger au format yaml la définition du contrat d’interface d’une API. Il peut être utilisé en ligne (https://editor.swagger.io/) ou être installé simplement sur un poste de développement ou encore sur un serveur interne à une organisation afin de le mettre à disposition de l’ensemble des collaborateurs.
-* OpenAPI UI : il s’agit d’une librairie pouvant être intégrée à n’importe quel développement Web et qui s’appuie sur le fichier yaml afin de générer dynamiquement la documentation en ligne de l’API. Il génère également des formulaires de saisies pour chacune des API permettant ainsi aux utilisateurs finaux de s’authentifier et d’exploiter l’API en mode « Test » sans avoir besoin de réaliser le moindre développement de leur côté.
-* OpenAPI CodeGen : il s’agit d’un composant exécutables en ligne de commande permettant à partir du contrat d’interface Yaml de générer l’ossature de l’application exposant les APIs Rest. Il garantit ainsi une compatibilité totale entre la documentation en ligne et l’implémentation réelle de l’API. Le code peut ainsi être généré en plus d’une dizaine de langages cibles. En outre, il permet de générer le code « client » nécessaire aux applications qui seraient amenées à consommer l’API exposée.
+* OpenAPI Editor : un éditeur WYSIWIG permettant de rédiger au format yaml la définition du contrat d’interface d’une API. Il peut être utilisé en ligne (https://editor.swagger.io/) ou être installé simplement sur un poste de développement ou encore sur un serveur interne à une organisation afin de le mettre à disposition de l’ensemble des collaborateurs. 
+Cet outils a été utilisé au début du projet afin de construire le contrat d'interface initial.
+* OpenAPI UI : il s’agit d’une librairie pouvant être intégrée à n’importe quel développement Web et qui s’appuie sur le fichier yaml afin de générer dynamiquement la documentation en ligne de l’API. Il génère également des formulaires de saisies pour chacune des API permettant ainsi aux utilisateurs finaux de s’authentifier et d’exploiter l’API en mode « Test » sans avoir besoin de réaliser le moindre développement de leur côté. Cet outil est utilisé quand on se connecte sur la page de documentation de l'API.
+* OpenAPI CodeGen : il s’agit d’un composant exécutables en ligne de commande permettant à partir du contrat d’interface Yaml de générer l’ossature de l’application exposant les APIs Rest. Il garantit ainsi une compatibilité totale entre la documentation en ligne et l’implémentation réelle de l’API. Le code peut ainsi être généré en plus d’une dizaine de langages cibles. En outre, il permet de générer le code « client » nécessaire aux applications qui seraient amenées à consommer l’API exposée. Cet outil a été utilisé au début du projet pour générer le socle applicatif une fois le contrat d'interface validé.
 
 La norme définie par open API et les outils présentés ci-dessus représentent un accélérateur de développement significatif pour l’API3D et les services amenés à l’utiliser.
 
