@@ -1,9 +1,11 @@
 # Objectifs
-Le premier objectif de cette API est de faciliter le téléchargement des données 3D du Jumeau Numérique pour un usage professionnel.
 
-En effet, l'un des principaux obstacles à la distribution de données 3D via des API est le volume considérable de données. Il est déjà prévu de partager des données 3D non pas basées sur des API, mais sur des systèmes de fichiers, comme celui que le gouvernement néerlandais a établi sur son Geo Portal en 2020. Mais les objets 3D ne peuvent pas être interrogés directement : si l'utilisateur a besoin d'extraire des données pour une zone spécifique, il est contraint de télécharger le fichier de la tablette où se trouve la zone, au lieu de seulement la zone où se trouve la zone. En conclusion, l'inconvénient de ce système est le manque de flexibilité, d'évolutivité et d'efficacité. La mise en œuvre d'API est une alternative technique efficace pour atteindre les objectifs de diffusion d’un grand volume de données 3D.
+Rennes Métropole souhaite diffuser ses données géographiques 3D. L'API 3D doit permettre de répondre à différents besoins d'utilisateurs des données 3D : usage professionnel ou personnel, options de textures ou non, obtention des données sur un secteur limité du territoire, données haute définition ou optimisées, etc.
 
-Le deuxième objectif est de mettre à disposition un service d’accès par flux à la données 3D pour des besoins de visualisation ou de simple consultation. L’enjeu est de pouvoir proposer un service robuste et rapide de diffusion de flux de données géographiques 3D texturés tout en garantissant une conformité avec les normes OGC.
+Dans ce sens, l'API doit proposer un volet de téléchargement de fichiers (maquettes complètes HD, maquettes pour usage professionnel, données millésimées qui évoluent peu et nécessite une fréquence de téléchargement ajustée) et un volet d'accès à la donnée 3D par flux (donnée optimisée qui peut être facilement restreinte sur un secteur géographique) qui exploite une base de données de type [3DcityDB](https://www.3dcitydb.org/3dcitydb/).
+
+La donnée 3D d'un large territoire peut représenter un volume important. L’enjeu est de pouvoir proposer un service robuste et rapide de diffusion de flux de données géographiques 3D tout en garantissant une conformité avec les normes OGC.
+
 
 # Architecture générale
 
