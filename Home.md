@@ -1,4 +1,4 @@
-# Objectifs
+# 1. Objectifs
 
 Rennes Métropole souhaite diffuser ses données géographiques 3D. L'API 3D doit permettre de répondre à différents besoins d'utilisateurs des données 3D : usage professionnel ou personnel, options de textures ou non, obtention des données sur un secteur limité du territoire, données haute définition ou optimisées, etc.
 
@@ -7,7 +7,7 @@ Dans ce sens, l'API doit proposer un volet de téléchargement de fichiers (maqu
 La donnée 3D d'un large territoire peut représenter un volume important. L’enjeu est de pouvoir proposer un service robuste et rapide de diffusion de flux de données géographiques 3D tout en garantissant une conformité avec les normes OGC.
 
 
-# Architecture générale
+# 2. Architecture générale
 
 La solution proposée est un application JavaScript développée à l’aide de la suite logiciel Swagger et hébergée sur un serveur d’application NodeJS.
 La Solution API3D est découpée en plusieurs modules constituant ainsi une architecture classique en 3 Tiers.
@@ -34,17 +34,17 @@ La solution repose sur :
   *   Partenaires techniques réalisant des développements exploitant l’API 3D. Ce fichier leur permettra de générer simplement un serveur de test pour leurs besoins de développement. Cette solution leur permettra d’anticiper la livraison finale de l’API 3D.
 * Un composant Importer/Exporter de 3DcityDB permettant d’extraire des CityJSON ou CityGML de la base de données.
 
-# Description de la solution
-## Composants techniques
-### Serveur d’application Node.JS
-#### Définition
+# 3. Description de la solution
+## 3.1. Composants techniques
+### 3.1.1. Serveur d’application Node.JS
+#### 3.1.1.1. Définition
 [Node.js](https://nodejs.org/fr/) est une plateforme logicielle libre en JavaScript, orientée vers les applications réseau évènementielles hautement concurrentes qui doivent pouvoir monter en charge. De ce fait, Node.js est particulièrement adapté à l’hébergement d’application d’API.
 
 Node.js a également pour but de rendre les applications qu’il héberge modulables et évolutives. En effet, une application doit être capable d'évoluer facilement en fonction de la charge qui lui est imposée (Par exemple, fort nombre de visites), un nouveau besoin ou encore un changement d'emplacement ou de type de base de données. Ce genre d'évènement doit être facilement gérable. C'est pourquoi Node.js utilise une grande variété de bibliothèques que l'on appelle modules qui peuvent être ajouter facilement et qui permettent ainsi de palier facilement à d’éventuels nouveaux besoins.
 
 Parmi les modules natifs de Node.js, on retrouve http qui permet le développement de serveur http, ce qui autorise, lors du déploiement d'applications développés avec Node.js, de ne pas installer et utiliser des serveurs web tels que Nginx ou Apache.
 
-#### Utilisation de NodeJS
+#### 3.1.1.2. Utilisation de NodeJS
 Ci dessous la liste des principaux modules utilisés et leurs utilités sur le projet
 
 |    Nom du composant |    Description |
@@ -55,16 +55,16 @@ Ci dessous la liste des principaux modules utilisés et leurs utilités sur le p
 |[xml-js](https://www.npmjs.com/package/xml-js)| Permet de transformer des objets XML en JSON. Utilisé pour récupérer les métadonnées.|
 |[jszip](https://www.npmjs.com/package/jszip)| Utilisé pour construire le zip en cas de demande de fichier avec textures.|
 |[axios](https://www.npmjs.com/package/axios)| Client http permettant des configuration de proxy et de se connecter à des URLs sécurisées (https)|
-### Langage de développement
+### 3.1.2. Langage de développement
 
 Node.Js permet l’exécution de code JavaScript coté serveur. Plusieurs langages de développements dérivés de JavaScript peuvent être utilisés afin de programmer l’application que l’on souhaite développer. L’API 3D sera développée en JavaScript car le générateur de serveur NodeJS d'OpenAPI génère du code javascript.
 
-### Open API (Swagger)
-#### Définition
+### 3.1.3. Open API (Swagger)
+#### 3.1.3.1 Définition
 La spécification OpenAPI définie un standard, une interface de description de langage de programmation agnostique pour les API REST, qui permet à la fois aux humains et aux machines de découvrir et comprendre les capacités offertes par un service sans avoir besoin d’accéder à son code, consulter une documentation supplémentaire, ou analyser le trafic réseau.
 
 Lorsqu’une API a été correctement définie avec OpenAPI, les développeurs peuvent comprendre et interagir avec le service avec beaucoup moins d’effort d’implémentation.
-#### Pourquoi utiliser Open API
+#### 3.1.3.2 Pourquoi utiliser Open API
 
 La spécification Open API (OAS) définit une description d'interface standard indépendante du langage de programmation pour les API REST, qui permet à la fois aux humains et aux machines de découvrir et comprendre les capacités offertes par un service sans avoir besoin d’accéder à son code, consulter une documentation supplémentaire, ou analyser le trafic réseau.
 
@@ -76,18 +76,18 @@ Cet outils a été utilisé au début du projet afin de construire le contrat d'
 
 La norme définie par open API et les outils présentés ci-dessus représentent un accélérateur de développement significatif pour l’API3D et les services amenés à l’utiliser.
 
-#### Utilisation d'Open API
+#### 3.1.3.3 Utilisation d'Open API
 
 Création du contrat d'interface [openapi.yml](https://github.com/sigrennesmetropole/api-3D/blob/main/src/api/openapi.yaml) sur l'[éditeur swagger](https://editor.swagger.io/).
 
 Génération du squelette du code source via le générateur NodeJS. 
 
-# Installation
-## Prérequis
+# 4. Installation
+## 4.1. Prérequis
 * [Installation de docker](https://docs.docker.com/engine/install/)
 * [Installation de compose](https://docs.docker.com/compose/install/) 
 * [Création d'un token GitHub pour pouvoir télécharger le package depuis la VM](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) en sélectionnant l'option "read:packages"
-## Configuration
+## 4.2. Configuration
 Création d'un fichier de variable d'environnement en se basant sur le [ficher d'exemple](https://github.com/sigrennesmetropole/api-3D/blob/develop/compose/sample.env).
  
 |    Nom de la variable |    Description |
@@ -108,19 +108,19 @@ Création d'un fichier de variable d'environnement en se basant sur le [ficher d
 |PROXY_PORT| Port du proxy si nécessaire|
 |BBOX_MAX_SIZE| Taille maximum de requête sur BBOX en km² (défaut 10km²)|
 
-## Connexion de docker à Github sur la VM
+## 4.3. Connexion de docker à Github sur la VM
 
 Utilisez le token généré en prérequis dans la commande suivante:
 
         docker login ghcr.io -u <USERNAME_GITHUB> -p <TOKEN_GITHUB>
 
-## Dépot des fichiers nécéssaires
+## 4.4. Dépot des fichiers nécéssaires
 
 Créer un dossier spécifique à l'installation du projet et déposer dans ce dossier les fichiers suivants:
 * [deploy-env.yml](https://github.com/sigrennesmetropole/api-3D/blob/develop/compose/deploy-env.yml)
 * < NomEnvironnement >.env 
 
-## Lancement de l'application
+## 4.5. Lancement de l'application
 
 Dans le dossier d'installation, lancer la commande suivante:
 
@@ -130,7 +130,7 @@ Vérifier que le conteneur est démarré avec la commande:
 
         docker ps
 
-# Accès à l'application
+# 5. Accès à l'application
 
 La page de téléchargement est disponible à l'adresse suivante (en fonction de la configuration du serveur Apache/Nginx): 
 * <URL_SERVEUR>/telechargements
@@ -138,7 +138,7 @@ La page de téléchargement est disponible à l'adresse suivante (en fonction de
 La page de documentation swagger est disponible à l'adresse suivante (en fonction de la configuration du serveur Apache/Nginx): 
 * <URL_SERVEUR>/api-docs/#/
 
-# Ajout/ Suppression de bloc de métadonnées
+# 6. Ajout/ Suppression de bloc de métadonnées
 
 Le mécanisme d'affichage de bloc se repose sur une variable d'environnement "FILES_IDS" présente dans le fichier "deploy-env.yml". Cette variable contient la liste des ID des métadonnées à aller récupérer séparés par une ",". 
 Pour ajouter ou supprimer un bloc, il faut modifier cette variable d'environnement. 
