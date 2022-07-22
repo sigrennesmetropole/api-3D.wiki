@@ -13,7 +13,7 @@ La solution proposée est un application JavaScript développée à l’aide de 
 La Solution API3D est découpée en plusieurs modules constituant ainsi une architecture classique en 3 Tiers.
 * Tiers présentation :
   *   Module API statique
-  *   Module API 3d (Streaming)
+  *   Module API 3d (Flux de données)
   *   Module de documentation en ligne de l’Api 3D
 * Tiers service :
   *   Couche de Service
@@ -29,9 +29,9 @@ Le schéma ci-dessous présente l’architecture de la solution
   
 La solution repose sur :
 * Une page html statique mettant à disposition des liens Hypertextes vers les fichiers disponibles au téléchargement. Cette page pourra être conçue afin de correspondre à la charte graphique en vigueur chez Rennes Métropole. Elle pourra à l’avenir être modifiée en toute autonomie par Rennes Métropole afin de mettre à dispositions de nouveaux fichiers à télécharger.
-* Une Api Rest respectant les standards en la matière permettant la mise à disposition de données en « Streaming ». Le contrat d’interface de cette api sera spécifié conjointement avec les équipes de Rennes Métropole. Il se matérialisera par un fichier au format yaml qui pourra être mise à disposition de :
+* Une Api Rest respectant les standards en la matière permettant la mise à disposition d'un flux de données. Le contrat d’interface de cette api sera spécifié conjointement avec les équipes de Rennes Métropole. Il se matérialisera par un fichier au format yaml qui pourra être mise à disposition de :
   *   Rennes Métropole pour ajouter les commentaires de description des APIs. Ce fichier sera ensuite reversé aux équipes de développement CGI afin d’être intégré à la documentation en ligne.
-  *   Partenaires techniques réalisant des développements exploitant l’API 3D. Ce fichier leur permettra de générer simplement un serveur de test pour leurs besoins de développement. Cette solution leur permettra d’anticiper la livraison finale de l’API 3D (Exemple : Jumeau numérique).
+  *   Partenaires techniques réalisant des développements exploitant l’API 3D. Ce fichier leur permettra de générer simplement un serveur de test pour leurs besoins de développement. Cette solution leur permettra d’anticiper la livraison finale de l’API 3D.
 * Un composant Importer/Exporter de 3DcityDB permettant d’extraire des CityJSON ou CityGML de la base de données.
 
 # Description de la solution
