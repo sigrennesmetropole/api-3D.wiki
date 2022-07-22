@@ -45,8 +45,16 @@ Node.js a également pour but de rendre les applications qu’il héberge modula
 Parmi les modules natifs de Node.js, on retrouve http qui permet le développement de serveur http, ce qui autorise, lors du déploiement d'applications développés avec Node.js, de ne pas installer et utiliser des serveurs web tels que Nginx ou Apache.
 
 #### Utilisation de NodeJS
-Ci dessous la liste des modules utilisés et leur utilité sur le projet
+Ci dessous la liste des principaux modules utilisés et leurs utilités sur le projet
 
+|    Nom du composant |    Description |
+|---|---|
+| [Express](https://expressjs.com/fr/)| Framework pour construire des applications web basées sur Node.js.|
+| [EJS](https://ejs.co/) | Composant permettant de créer des templates de page HTML avec du code JavaScript. Utilisé pour la page de téléchargement. |
+| [dotenv](https://www.npmjs.com/package/dotenv)| Permet de lire des variables d'environnement depuis un fichier.|
+|[xml-js](https://www.npmjs.com/package/xml-js)| Permet de transformer des objets XML en JSON. Utilisé pour récupérer les métadonnées.|
+|[jszip](https://www.npmjs.com/package/jszip)| Utilisé pour construire le zip en cas de demande de fichier avec textures.|
+|[axios](https://www.npmjs.com/package/axios)| Client http permettant des configuration de proxy et de se connecter à des URLs sécurisées (https)|
 ### Langage de développement
 
 Node.Js permet l’exécution de code JavaScript coté serveur. Plusieurs langages de développements dérivés de JavaScript peuvent être utilisés afin de programmer l’application que l’on souhaite développer. L’API 3D sera développée en JavaScript car le générateur de serveur NodeJS d'OpenAPI génère du code javascript.
