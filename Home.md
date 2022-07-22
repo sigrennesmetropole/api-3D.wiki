@@ -46,10 +46,7 @@ Parmi les modules natifs de Node.js, on retrouve http qui permet le développeme
 
 ### Langage de développement
 
-Node.Js permet l’exécution de code JavaScript coté serveur. Plusieurs langages de développements dérivés de JavaScript peuvent être utilisés afin de programmer l’application que l’on souhaite développer. L’API 3D sera développée en TypeScript qui est le langage de référence pour le développement d’applications sous Node.JS.
-
-TypeScript est un langage de programmation libre et open source développé par Microsoft qui a pour but d'améliorer et de sécuriser la production de code JavaScript. Il s'agit d'un sur-ensemble syntaxique strict de JavaScript (c'est-à-dire que tout code JavaScript correct peut être utilisé avec TypeScript). Le code TypeScript est « transcompilé » en JavaScript, et peut ainsi être interprété par n'importe quel navigateur web ou moteur JavaScript.
-TypeScript permet un typage statique optionnel des variables et des fonctions, la création de classes et d'interfaces, l'import de modules, tout en conservant l'approche non-contraignante de JavaScript. Il supporte la spécification ECMAScript 6.
+Node.Js permet l’exécution de code JavaScript coté serveur. Plusieurs langages de développements dérivés de JavaScript peuvent être utilisés afin de programmer l’application que l’on souhaite développer. L’API 3D sera développée en JavaScript car le générateur de serveur NodeJS d'OpenAPI génère du code javascript.
 
 ### Open API (Swagger)
 
