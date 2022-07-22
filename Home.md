@@ -37,22 +37,28 @@ La solution repose sur :
 # Description de la solution
 ## Composants techniques
 ### Serveur d’application Node.JS
-
+#### Définition
 [Node.js](https://nodejs.org/fr/) est une plateforme logicielle libre en JavaScript, orientée vers les applications réseau évènementielles hautement concurrentes qui doivent pouvoir monter en charge. De ce fait, Node.js est particulièrement adapté à l’hébergement d’application d’API.
 
 Node.js a également pour but de rendre les applications qu’il héberge modulables et évolutives. En effet, une application doit être capable d'évoluer facilement en fonction de la charge qui lui est imposée (Par exemple, fort nombre de visites), un nouveau besoin ou encore un changement d'emplacement ou de type de base de données. Ce genre d'évènement doit être facilement gérable. C'est pourquoi Node.js utilise une grande variété de bibliothèques que l'on appelle modules qui peuvent être ajouter facilement et qui permettent ainsi de palier facilement à d’éventuels nouveaux besoins.
 
 Parmi les modules natifs de Node.js, on retrouve http qui permet le développement de serveur http, ce qui autorise, lors du déploiement d'applications développés avec Node.js, de ne pas installer et utiliser des serveurs web tels que Nginx ou Apache.
 
+#### Utilisation de NodeJS
+Ci dessous la liste des modules utilisés et leur utilité sur le projet
+
 ### Langage de développement
 
 Node.Js permet l’exécution de code JavaScript coté serveur. Plusieurs langages de développements dérivés de JavaScript peuvent être utilisés afin de programmer l’application que l’on souhaite développer. L’API 3D sera développée en JavaScript car le générateur de serveur NodeJS d'OpenAPI génère du code javascript.
 
 ### Open API (Swagger)
-
+#### Définition
 La spécification OpenAPI définie un standard, une interface de description de langage de programmation agnostique pour les API REST, qui permet à la fois aux humains et aux machines de découvrir et comprendre les capacités offertes par un service sans avoir besoin d’accéder à son code, consulter une documentation supplémentaire, ou analyser le trafic réseau.
 
 Lorsqu’une API a été correctement définie avec OpenAPI, les développeurs peuvent comprendre et interagir avec le service avec beaucoup moins d’effort d’implémentation.
+#### Pourquoi utiliser Open API
+
+La spécification Open API (OAS) définit une description d'interface standard indépendante du langage de programmation pour les API REST, qui permet à la fois aux humains et aux machines de découvrir et comprendre les capacités offertes par un service sans avoir besoin d’accéder à son code, consulter une documentation supplémentaire, ou analyser le trafic réseau.
 
 L’open API initiative met à disposition des équipes de développements 3 outils qui seront exploités dans le cadre de ce projet :
 * OpenAPI Editor : un éditeur WYSIWIG permettant de rédiger au format yaml la définition du contrat d’interface d’une API. Il peut être utilisé en ligne (https://editor.swagger.io/) ou être installé simplement sur un poste de développement ou encore sur un serveur interne à une organisation afin de le mettre à disposition de l’ensemble des collaborateurs. 
@@ -61,6 +67,12 @@ Cet outils a été utilisé au début du projet afin de construire le contrat d'
 * OpenAPI CodeGen : il s’agit d’un composant exécutables en ligne de commande permettant à partir du contrat d’interface Yaml de générer l’ossature de l’application exposant les APIs Rest. Il garantit ainsi une compatibilité totale entre la documentation en ligne et l’implémentation réelle de l’API. Le code peut ainsi être généré en plus d’une dizaine de langages cibles. En outre, il permet de générer le code « client » nécessaire aux applications qui seraient amenées à consommer l’API exposée. Cet outil a été utilisé au début du projet pour générer le socle applicatif une fois le contrat d'interface validé.
 
 La norme définie par open API et les outils présentés ci-dessus représentent un accélérateur de développement significatif pour l’API3D et les services amenés à l’utiliser.
+
+#### Utilisation d'Open API
+
+Création du contrat d'interface [openapi.yml](https://github.com/sigrennesmetropole/api-3D/blob/main/src/api/openapi.yaml) sur l'[éditeur swagger](https://editor.swagger.io/).
+
+Génération du squelette du code source via le générateur NodeJS. 
 
 # Installation
 ## Prérequis
