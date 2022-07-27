@@ -166,3 +166,7 @@ exemple:
         FILES_IDS: 3faad540-1cc3-4224-a326-2bf1e8f550bc,72bca5d3-ee31-4a83-8a92-837e8d048cc3,0d75bd55-be52-4493-9bd7-f623c49f6531,7f742cc7-97db-4619-bcf2-fc8451c22015
 
 Un redémarrage du conteneur est nécessaire pour être pris en compte.
+
+# 7. Ajouter un point d'entrée sur l'API
+
+TODO
