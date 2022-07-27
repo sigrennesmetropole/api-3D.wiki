@@ -130,6 +130,15 @@ Vérifier que le conteneur est démarré avec la commande:
 
         docker ps
 
+
+## 4.6. Création d'une release
+
+Pour créer une nouvelle release il faut aller sur la page [Release](https://github.com/sigrennesmetropole/api-3D/releases) et cliquer sur le bouton [Draft new release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) 
+
+## 4.7. Générer une nouvelle image docker
+
+Pour créer une image docker, il faut lancer le job [Docker](https://github.com/sigrennesmetropole/api-3D/actions/workflows/docker-publish.yml) disponible dans actions en choisissant la branche/tag voulu. Le résultat sera disponible dans la page [Package](https://github.com/sigrennesmetropole/api-3D/pkgs/container/api-3d)
+
 # 5. Accès à l'application
 
 La page de téléchargement est disponible à l'adresse suivante (en fonction de la configuration du serveur Apache/Nginx): 
