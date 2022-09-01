@@ -107,6 +107,12 @@ Création d'un fichier de variable d'environnement en se basant sur le [ficher d
 |PROXY_HOST| Host du proxy si nécessaire|
 |PROXY_PORT| Port du proxy si nécessaire|
 |BBOX_MAX_SIZE| Taille maximum de requête sur BBOX en km² (défaut 10km²)|
+|DB_VIEW_ADDED_BUILDINGS| Nom de la vue des bâtiments ajoutés dans la base de données|
+|DB_VIEW_MODIFIED_BUILDINGS| Nom de la vue des bâtiments modifiés dans la base de données|
+|DB_VIEW_DELETED_BUILDINGS| Nom de la vue des bâtiments supprimés dans la base de données|
+|PG_MAX_NB_CONNECTIONS| Nombre de connexions maximum|
+|PG_CONNECT_TIMEOUT| Timeout de la connexion|
+|PG_ROWS_LIMIT| Nombre maximum de lignes à retourner|
 
 ## 4.3. Connexion de docker à Github sur la VM
 
