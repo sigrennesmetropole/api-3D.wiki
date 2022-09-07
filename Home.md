@@ -116,14 +116,14 @@ Création d'un fichier de variable d'environnement en se basant sur le [ficher d
 
 **Point d'attention**: dans le cas où l'image docker est déployée sur le même serveur que la base de données 3dcitydb, il n'est pas possible d'utiliser la valeur localhost pour le champ DB_HOST. En effet, la valeur localhost fait référence au container docker uniquement.
 La valeur DB_HOST peut prendre la valeur de l'adresse IP du serveur. 
-Il est nécessaire d'autoriser le container docker à accéder à la base de données 3dcitydb dans le fichier pg_hba.conf de la base.
+Il est nécessaire d'autoriser le container docker à accéder à la base de données 3dcitydb dans le fichier pg_hba.conf de la base. Pr exemple :
 <pre>
 # acces depuis un container docker qui tourne sur la même machine
 host    all             all             172.17.0.0/16           trust
 host    all             all             172.25.0.0/16           trust
 </pre>
 
-Il faut aussi préciser la méthode d'écoute dans le fichier postgresql.conf de la base de données
+Il faut aussi préciser la méthode d'écoute dans le fichier postgresql.conf de la base de données. Par exemple : 
 <pre>listen_addresses = '*'  </pre>
 
 ## 4.3. Connexion de docker à Github sur la VM
