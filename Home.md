@@ -107,12 +107,16 @@ Création d'un fichier de variable d'environnement en se basant sur le [ficher d
 |PROXY_HOST| Host du proxy si nécessaire|
 |PROXY_PORT| Port du proxy si nécessaire|
 |BBOX_MAX_SIZE| Taille maximum de requête sur BBOX en km² (défaut 10km²)|
+|DB_SCHEMA_EVOLUTION| Schéma de base de données pour les vues suivantes |
 |DB_VIEW_ADDED_BUILDINGS| Nom de la vue des bâtiments ajoutés dans la base de données|
 |DB_VIEW_MODIFIED_BUILDINGS| Nom de la vue des bâtiments modifiés dans la base de données|
 |DB_VIEW_DELETED_BUILDINGS| Nom de la vue des bâtiments supprimés dans la base de données|
 |PG_MAX_NB_CONNECTIONS| Nombre de connexions maximum|
 |PG_CONNECT_TIMEOUT| Timeout de la connexion|
 |PG_ROWS_LIMIT| Nombre maximum de lignes à retourner|
+|COUCHE_ARBRES| Attribut couche envoyé a GeoServer pour la récupération de la végétation|
+|COUCHE_MOBILIER| Attribut couche envoyé a GeoServer pour la récupération du mobilier urbain|
+
 
 **Point d'attention**: dans le cas où l'image docker est déployée sur le même serveur que la base de données 3dcitydb, il n'est pas possible d'utiliser la valeur localhost pour le champ DB_HOST. En effet, la valeur localhost fait référence au container docker uniquement.
 La valeur DB_HOST peut prendre la valeur de l'adresse IP du serveur. 
