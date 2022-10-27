@@ -190,5 +190,21 @@ exemple:
 Un redémarrage du conteneur est nécessaire pour être pris en compte.
 
 # 7. Ajouter un point d'entrée sur l'API
+## 7.1. Modification du fichier Yaml
+Les points d'entrée sont déclarés en suivant la norme Open API 3. La déclaration des services se fait via le fichier [Yaml](https://github.com/sigrennesmetropole/api-3D/blob/main/src/api/openapi.yaml).
 
+Pour mieux comprendre la structure de ce fichier, la documentation est [disponible ici](https://swagger.io/specification/) mais vous pouvez aussi vous baser sur les points d'entrées déjà existant dans le fichier.
+
+## 7.2. Modification de la couche controller
+La couche [controller](https://github.com/sigrennesmetropole/api-3D/tree/main/src/controllers) est découpée en fonction des tags utilisés dans le fichier Yaml. Nous avons créé un fichier par tag et un controller global.
+
+Par exemple pour ajouter un point d'entrée utilisant geoserver en WFS pour une couche spécifique, vous pouvez créer une nouvelle méthode en se basant sur la méthode [getVegetation](https://github.com/sigrennesmetropole/api-3D/blob/main/src/controllers/DataController.js#L37) et changer son paramètre typeName. Sinon vous pouvez faire en sorte que le controller appelle la couche service comme dans la méthode [getBuildings](https://github.com/sigrennesmetropole/api-3D/blob/main/src/controllers/DataController.js#L13)
+
+## 7.3. Modification de la couche service
+TODO
+## 7.4. Ajout d'un nouveau client
+TODO
+## 7.5. Modification du template de la page d'accueil
+TODO
+## 7.6. Ajout d'un point d'entrée autre que via swagger
 TODO
