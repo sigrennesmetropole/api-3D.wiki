@@ -200,11 +200,18 @@ La couche [controller](https://github.com/sigrennesmetropole/api-3D/tree/main/sr
 
 Par exemple pour ajouter un point d'entrée utilisant geoserver en WFS pour une couche spécifique, vous pouvez créer une nouvelle méthode en se basant sur la méthode [getVegetation](https://github.com/sigrennesmetropole/api-3D/blob/main/src/controllers/DataController.js#L37) et changer son paramètre typeName. Sinon vous pouvez faire en sorte que le controller appelle la couche service comme dans la méthode [getBuildings](https://github.com/sigrennesmetropole/api-3D/blob/main/src/controllers/DataController.js#L13)
 
+La méthode handleRequest permet d'appeler la couche service avec les paramètres fournis dans la requête mais aussi en ajoutant des paramètres supplémentaires. La couche controller permet de faire la vérification technique des paramètres.
+
 ## 7.3. Modification de la couche service
-TODO
+La couche [service](https://github.com/sigrennesmetropole/api-3D/tree/main/src/services) est aussi découpée en fonction des tags. Il y a un service par tags et un service global. Nous avons aussi une classe utilitaire qui permet de faire de a validation de paramètres.
+
+Une fois la méthode appelée par la couche controller, le traitement fonctionnel est effectué dans la couche service. La couche service fait la vérification fonctionnelle des paramètres et appelle un ou des clients ou d'autres services en cas de besoin.
+
 ## 7.4. Ajout d'un nouveau client
-TODO
+Le dossier [clients](https://github.com/sigrennesmetropole/api-3D/tree/main/src/clients) réunis toutes les classes permettant d'appeler des services externes. Vous pouvez les enrichir ou en ajouter de nouveaux en vous inspirant de ce qui est déjà fait dans ce dossier. Il faut exporter les méthodes créées pour pouvoir les appeler dans le couche service.
+
 ## 7.5. Modification du template de la page d'accueil
-TODO
+Le template de la page d'accueil est un template [EJS](https://ejs.co/), vous pouvez le modifier en facilement en vous basant sur la doc d'[EJS](https://ejs.co/) pour la partie dynamique et HTML pour la partie statique.
+
 ## 7.6. Ajout d'un point d'entrée autre que via swagger
-TODO
+Si vous souhaitez rajouter des points d'entrée autres que via swagger, il faut modifier la classe expressServer.js et ajouter une définition en se basant sur les autres exemples.
