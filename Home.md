@@ -152,7 +152,7 @@ Vérifier que le conteneur est démarré avec la commande:
 
         docker ps
 
-_Remarque _: si le numéro de version ne change pas (par exemple pour la branche develop), l'mage doit être mise à jour manuellement avec la commande suivante (après login)
+**Point d'attention** : si le numéro de version ne change pas (par exemple pour la branche develop), l'mage doit être mise à jour manuellement avec la commande suivante (après login)
 
         docker pull ghcr.io/sigrennesmetropole/api-3d:develop
 
