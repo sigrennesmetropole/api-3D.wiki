@@ -4,7 +4,11 @@ Rennes Métropole souhaite diffuser ses données géographiques 3D. L'API 3D doi
 
 Dans ce sens, l'API doit proposer un volet de téléchargement de fichiers (maquettes complètes HD, maquettes pour usage professionnel, données millésimées qui évoluent peu et nécessite une fréquence de téléchargement ajustée) et un volet d'accès à la donnée 3D par flux (donnée optimisée qui peut être facilement restreinte sur un secteur géographique) qui exploite une base de données de type [3DcityDB](https://www.3dcitydb.org/3dcitydb/).
 
-La donnée 3D d'un large territoire peut représenter un volume important. L’enjeu est de pouvoir proposer un service robuste et rapide de diffusion de flux de données géographiques 3D tout en garantissant une conformité avec les normes OGC.
+La donnée 3D d'un large territoire peut représenter un volume important. L’enjeu est de pouvoir proposer un service robuste et rapide de diffusion de flux de données géographiques 3D tout en garantissant une conformité avec les normes OGC. Pour l'export des bâtiments 3D, la solution présente une gestion différenciée selon la demande et le poids du résultat : 
+* si demande d'export sans texture et résultat léger : le résultat est un fichier plat (cityjson ou citygml) directement consultable
+* si demande d'export sans texture et résultat lourd : le résultat est une archive zip contenant le fichier plat (cityjson ou citygml) 
+* si demande d'export avec texture et résultat léger : le résultat est une archive zip contenant le fichier plat (cityjson ou citygml) et le dossier des textures
+* si demande d'export avec texture et résultat lourd : le résultat est une URL de téléchargement de l'archive qui est disponible sur une durée limitée
 
 
 # 2. Architecture générale
