@@ -120,13 +120,18 @@ Création d'un fichier de variable d'environnement en se basant sur le [ficher d
 |PG_ROWS_LIMIT| Nombre maximum de lignes à retourner|
 |COUCHE_ARBRES| Attribut couche envoyé a GeoServer pour la récupération de la végétation|
 |COUCHE_MOBILIER| Attribut couche envoyé a GeoServer pour la récupération du mobilier urbain|
+|DOWNLD_PATH| Répertoire racine de la gestion des fichiers téléchargeables |
+|DOWNLD_FOLDERNAME| Nom du dossier qui contiendra les exports à télécharger |
+|DOWNLD_LIMITSIZE_MO| Taille limite à partir de laquelle l'export texturé devient un fichier à télécharger et l'export non texturé est archivé |
+|DOWNLD_RETENTION_MIN| Durée en minutes pendant laquelle me fichier téléchargeable restera disponible |
+|DOWNLD_URL| Base de l'URL publique qui permet de télécharger un export|
 
 
 **Point d'attention**: dans le cas où l'image docker est déployée sur le même serveur que la base de données 3dcitydb, il n'est pas possible d'utiliser la valeur localhost pour le champ DB_HOST. En effet, la valeur localhost fait référence au container docker uniquement.
 La valeur DB_HOST peut prendre la valeur de l'adresse IP du serveur. 
 Il est nécessaire d'autoriser le container docker à accéder à la base de données 3dcitydb dans le fichier pg_hba.conf de la base. Par exemple :
 <pre>
-# acces depuis un container docker qui tourne sur la même machine
+# accès depuis un container docker qui tourne sur la même machine
 host    all             all             172.17.0.0/16           trust
 host    all             all             172.25.0.0/16           trust
 </pre>
